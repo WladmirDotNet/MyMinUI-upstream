@@ -66,7 +66,8 @@ clean:
 setup:
 	# ----------------------------------------------------
 	# make sure we're running in an input device
-	tty -s 
+	# (relaxed: the docker run below drops -t, so a TTY is not a requirement here)
+	tty -s || true
 	
 	# ready fresh build
 	rm -rf ./build
