@@ -1629,7 +1629,7 @@ int drawStatePreview(SDL_Surface* _screen, char* bmpPath, int stateIndex){
 	if (!unscaled_preview) {
         //printf("IMG_Load: %s\n", IMG_GetError());
         SDL_Rect preview = {ox,oy,hw,hh};
-		SDL_FillRect(_screen, &preview, 0);
+		SDL_FillRect(_screen, &preview, RGB_BLACK); // ROLE_BG
         GFX_blitMessage(font.large, "Empty Slot", _screen, &preview);
     } else {
 		preview = zoomSurface(unscaled_preview, (1.0 * hw / unscaled_preview->w) , (1.0 * hh / unscaled_preview->h), 0);
@@ -2114,6 +2114,9 @@ int main (int argc, char *argv[]) {
 					int w = x + r_width;
 					int h = SCALE1(VERSION_LINE_HEIGHT*(4+is_online));
 					version = SDL_CreateRGBSurface(0,w,h,16,0,0,0,0);
+					// it starts out black and gets blitted whole over the screen: without this
+					// it shows up as a black block in the light theme
+					SDL_FillRect(version, NULL, SDL_MapRGB(version->format, THEME_get()->bg.r, THEME_get()->bg.g, THEME_get()->bg.b));
 					
 					SDL_BlitSurface(release_txt, NULL, version, &(SDL_Rect){0, 0});
 					SDL_BlitSurface(version_txt, NULL, version, &(SDL_Rect){x,0});
