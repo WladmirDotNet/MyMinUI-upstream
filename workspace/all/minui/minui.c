@@ -1818,6 +1818,11 @@ int main (int argc, char *argv[]) {
 				mode_changed = 1;
 				dirty = 1;
 			}
+			if (PAD_justPressed(BTN_LEFT) || PAD_justPressed(BTN_RIGHT)) {
+				// aplicado na hora, sem sair do launcher
+				GFX_setTheme(THEME_current()==THEME_DARK ? THEME_LIGHT : THEME_DARK);
+				dirty = 1;
+			}
 		}
 		else {
 			if (PAD_tappedMenu(now)) {
@@ -2112,7 +2117,7 @@ int main (int argc, char *argv[]) {
 					#define VERSION_LINE_HEIGHT 24
 					int x = l_width + SCALE1(8);
 					int w = x + r_width;
-					int h = SCALE1(VERSION_LINE_HEIGHT*(4+is_online));
+					int h = SCALE1(VERSION_LINE_HEIGHT*(5+is_online));
 					version = SDL_CreateRGBSurface(0,w,h,16,0,0,0,0);
 					// it starts out black and gets blitted whole over the screen: without this
 					// it shows up as a black block in the light theme
@@ -2139,13 +2144,20 @@ int main (int argc, char *argv[]) {
 					SDL_FreeSurface(fixedmode_txt);
 					SDL_FreeSurface(mode_txt);
 
+					SDL_Surface* theme_key_txt = TTF_RenderUTF8_Blended(font.large, "Theme", COLOR_DARK_TEXT);
+					SDL_Surface* theme_val_txt = TTF_RenderUTF8_Blended(font.large, THEME_current()==THEME_LIGHT ? "Light" : "Dark", COLOR_WHITE);
+					SDL_BlitSurface(theme_key_txt, NULL, version, &(SDL_Rect){0,SCALE1(VERSION_LINE_HEIGHT*4)});
+					SDL_BlitSurface(theme_val_txt, NULL, version, &(SDL_Rect){x,SCALE1(VERSION_LINE_HEIGHT*4)});
+					SDL_FreeSurface(theme_key_txt);
+					SDL_FreeSurface(theme_val_txt);
+
 					if (is_online!=0) {
 						//is connected, shows the IP Address
 						SDL_Surface* ip_txt = TTF_RenderUTF8_Blended(font.large, "IP Addr", COLOR_DARK_TEXT);
 						char * ip_addr = PLAT_getIPAddress();
 						SDL_Surface* ip_addr_txt = TTF_RenderUTF8_Blended(font.large, ip_addr, COLOR_WHITE);
-						SDL_BlitSurface(ip_txt, NULL, version, &(SDL_Rect){0,SCALE1(VERSION_LINE_HEIGHT*4)});
-						SDL_BlitSurface(ip_addr_txt, NULL, version, &(SDL_Rect){x,SCALE1(VERSION_LINE_HEIGHT*4)});
+						SDL_BlitSurface(ip_txt, NULL, version, &(SDL_Rect){0,SCALE1(VERSION_LINE_HEIGHT*5)});
+						SDL_BlitSurface(ip_addr_txt, NULL, version, &(SDL_Rect){x,SCALE1(VERSION_LINE_HEIGHT*5)});
 						SDL_FreeSurface(ip_txt);
 						SDL_FreeSurface(ip_addr_txt);	
 						if (ip_addr) free(ip_addr);					
@@ -2157,7 +2169,7 @@ int main (int argc, char *argv[]) {
 				if (show_setting && !GetHDMI()) GFX_blitHardwareHints(screen, show_setting, fancy_mode);
 				else GFX_blitButtonGroup((char*[]){ BTN_SLEEP==BTN_POWER?"PWR":"MENU",pwractionstr,  NULL }, 0, screen, 0, fancy_mode);
 				
-				GFX_blitButtonGroup((char*[]){ "UP/DOWN", "MODE", "B","BACK",  NULL }, 0, screen, 1, fancy_mode);
+				GFX_blitButtonGroup((char*[]){ "UP/DOWN","MODE", "LEFT/RIGHT","THEME", "B","BACK",  NULL }, 0, screen, 1, fancy_mode);
 			}
 			else {
 				// list
