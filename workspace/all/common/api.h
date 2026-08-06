@@ -95,6 +95,18 @@ extern uint32_t RGB_BLACK;
 extern uint32_t RGB_LIGHT_GRAY;
 extern uint32_t RGB_GRAY;
 extern uint32_t RGB_DARK_GRAY;
+extern uint32_t RGB_SURFACE;
+extern uint32_t RGB_SELECTED_BG;
+extern uint32_t RGB_ALERT;
+
+// These used to be macros in defines.h; they now follow the theme in effect.
+extern SDL_Color COLOR_WHITE;       // ROLE_TEXT
+extern SDL_Color COLOR_GRAY;        // ROLE_SELECTED_MUTED
+extern SDL_Color COLOR_BLACK;       // ROLE_SELECTED_TEXT
+extern SDL_Color COLOR_LIGHT_TEXT;  // ROLE_TEXT
+extern SDL_Color COLOR_DARK_TEXT;   // ROLE_TEXT_MUTED
+extern SDL_Color COLOR_BUTTON_TEXT; // ROLE_SELECTED_MUTED
+extern SDL_Color COLOR_GOLD;        // ROLE_ACCENT
 
 extern int PWR_isSleeping;
 extern int show_debug;
@@ -243,8 +255,9 @@ SDL_Surface* GFX_init(int mode);
 void GFX_setMode(int mode);
 int GFX_hdmiChanged(void);
 
-#define GFX_clear PLAT_clearVideo // (SDL_Surface* screen)
+void GFX_clear(SDL_Surface* screen); // platform clear, then paints the theme background
 #define GFX_clearAll PLAT_clearAll // (void)
+void GFX_setTheme(int which); // THEME_DARK ou THEME_LIGHT
 
 void GFX_startFrame(void);
 void GFX_flip(SDL_Surface* screen);
