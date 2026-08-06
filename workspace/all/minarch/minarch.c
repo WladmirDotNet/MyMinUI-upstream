@@ -3845,7 +3845,7 @@ int makeBoxart(SDL_Surface *image, char *filename) {
 void Menu_init(void) {
 	menu.overlay = SDL_CreateRGBSurface(SDL_SWSURFACE,DEVICE_WIDTH,DEVICE_HEIGHT,FIXED_DEPTH,RGBA_MASK_AUTO);
 	SDLX_SetAlpha(menu.overlay, SDL_SRCALPHA, 0x80);
-	SDL_FillRect(menu.overlay, NULL, 0);
+	SDL_FillRect(menu.overlay, NULL, RGB_BLACK); // ROLE_BG: a light veil in the light theme
 	
 	char emu_name[256];
 	getEmuName(game.path, emu_name);
@@ -5364,7 +5364,7 @@ static void Menu_loop(void) {
 					SDL_Surface* bmp = IMG_Load(menu.bmp_path);
 					if (!bmp) {
 						SDL_Rect preview_rect = {ox,oy,hw,hh};
-						SDL_FillRect(screen, &preview_rect, 0);
+						SDL_FillRect(screen, &preview_rect, RGB_BLACK); // ROLE_BG
 						GFX_blitMessage(font.large, "No Preview", screen, &preview_rect);
 					} else {
 						SDL_Surface* preview = zoomSurface(bmp, (1.0 * hw / bmp->w) , (1.0 * hh / bmp->h), 0);					
@@ -5376,7 +5376,7 @@ static void Menu_loop(void) {
 				}
 				else {
 					SDL_Rect preview_rect = {ox,oy,hw,hh};
-					SDL_FillRect(screen, &preview_rect, 0);
+					SDL_FillRect(screen, &preview_rect, RGB_BLACK); // ROLE_BG
 					if (menu.save_exists) GFX_blitMessage(font.large, "No Preview", screen, &preview_rect);
 					else GFX_blitMessage(font.large, "Empty Slot", screen, &preview_rect);
 				}
