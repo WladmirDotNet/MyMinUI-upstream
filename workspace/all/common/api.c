@@ -187,7 +187,37 @@ void InitAssetRects(void) {
 }
 
 
-static uint32_t asset_rgbs[ASSET_COLORS];
+static uint32_t asset_rgbs[ASSET_COUNT];
+
+// Theme role of each asset. Compiled by walking every actual use of
+// GFX_blitAsset/GFX_blitPill/GFX_blitRect across api.c, minui.c and minarch.c.
+static const int asset_roles[ASSET_COUNT] = {
+	[ASSET_WHITE_PILL]			= ROLE_SELECTED_BG,
+	[ASSET_BUTTON]				= ROLE_SELECTED_BG,
+	[ASSET_STATE_BG]			= ROLE_SELECTED_BG,
+	[ASSET_BLACK_PILL]			= ROLE_BG,
+	[ASSET_BAR_BG]				= ROLE_BG,
+	[ASSET_DARK_GRAY_PILL]		= ROLE_SURFACE,
+	[ASSET_BAR_BG_MENU]			= ROLE_SURFACE,
+	[ASSET_OPTION]				= ROLE_SURFACE,
+	[ASSET_BAR]					= ROLE_TEXT,
+	[ASSET_BATTERY]				= ROLE_TEXT,
+	[ASSET_BATTERY_FILL]		= ROLE_TEXT,
+	[ASSET_BATTERY_BOLT]		= ROLE_TEXT,
+	[ASSET_BRIGHTNESS]			= ROLE_TEXT,
+	[ASSET_VOLUME]				= ROLE_TEXT,
+	[ASSET_VOLUME_MUTE]			= ROLE_TEXT,
+	[ASSET_WIFI]				= ROLE_TEXT,
+	[ASSET_BATTERY_LOW]			= ROLE_ALERT,
+	[ASSET_BATTERY_FILL_LOW]	= ROLE_ALERT,
+	[ASSET_RED_PAGE]			= ROLE_ALERT,
+	[ASSET_PAGE]				= ROLE_SELECTED_TEXT,
+	[ASSET_SCROLL_UP]			= ROLE_SELECTED_TEXT,
+	[ASSET_SCROLL_DOWN]			= ROLE_SELECTED_TEXT,
+	[ASSET_DOT]					= ROLE_SELECTED_MUTED,
+	// never drawn (dead code): PAGE_BG, HOLE, UNDERLINE, RED_DOT -> ROLE_NONE
+};
+
 GFX_Fonts font;
 
 ///////////////////////////////

@@ -2,6 +2,7 @@
 #define __API_H__
 #include "sdl.h"
 #include "platform.h"
+#include "theme.h"
 
 ///////////////////////////////
 
@@ -139,6 +140,8 @@ enum {
 	ASSET_WIFI,
 	ASSET_RED_DOT,
 	ASSET_RED_PAGE,
+
+	ASSET_COUNT, // ASSET_COLORS sits in the middle of this enum, use this to size arrays
 };
 
 typedef struct GFX_Fonts {
