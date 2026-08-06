@@ -48,6 +48,10 @@
 #define FAUX_HIDDEN_PATH SDCARD_PATH "/HiddenRoms"
 #define SHOW_HIDDEN_FOLDER_PATH SHARED_USERDATA_PATH "/enable-show-hidden-folder"
 
+#define THEME_STATE_PATH SHARED_USERDATA_PATH "/theme"
+#define THEME_DARK_PATH SHARED_USERDATA_PATH "/theme-dark.txt"
+#define THEME_LIGHT_PATH SHARED_USERDATA_PATH "/theme-light.txt"
+
 #define LAST_PATH "/tmp/last.txt" // transient
 #define CHANGE_DISC_PATH "/tmp/change_disc.txt"
 #define RESUME_SLOT_PATH "/tmp/resume_slot.txt"
