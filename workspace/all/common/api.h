@@ -255,9 +255,10 @@ SDL_Surface* GFX_init(int mode);
 void GFX_setMode(int mode);
 int GFX_hdmiChanged(void);
 
+#define GFX_BUTTON_GROUP_MAX 3 // button/hint pairs per footer group
 void GFX_clear(SDL_Surface* screen); // platform clear, then paints the theme background
 #define GFX_clearAll PLAT_clearAll // (void)
-void GFX_setTheme(int which); // THEME_DARK ou THEME_LIGHT
+void GFX_setTheme(int which); // THEME_DARK or THEME_LIGHT
 
 void GFX_startFrame(void);
 void GFX_flip(SDL_Surface* screen);

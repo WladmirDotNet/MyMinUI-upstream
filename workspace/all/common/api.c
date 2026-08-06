@@ -894,14 +894,14 @@ int GFX_blitButtonGroup(char** pairs, int primary, SDL_Surface* dst, int align_r
 		char* hint;
 		char* button;
 		int ow;
-	} hints[2]; 
+	} hints[GFX_BUTTON_GROUP_MAX];
 	int w = 0; // individual button dimension
 	int h = 0; // hints index
 	ow = 0; // full pill width
 	ox = align_right ? dst->w - SCALE1((PADDING - (PADDING*_fancy_mode))) : SCALE1((PADDING - (PADDING*_fancy_mode)));
 	oy = dst->h - SCALE1((PADDING - (PADDING*_fancy_mode)) + PILL_SIZE);
-	
-	for (int i=0; i<2; i++) {
+
+	for (int i=0; i<GFX_BUTTON_GROUP_MAX; i++) {
 		if (!pairs[i*2]) break;
 		if (HAS_SKINNY_SCREEN && i!=primary) continue; // space saving
 		
