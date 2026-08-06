@@ -99,6 +99,17 @@ uint32_t RGB_BLACK;
 uint32_t RGB_LIGHT_GRAY;
 uint32_t RGB_GRAY;
 uint32_t RGB_DARK_GRAY;
+uint32_t RGB_SURFACE;
+uint32_t RGB_SELECTED_BG;
+uint32_t RGB_ALERT;
+
+SDL_Color COLOR_WHITE;
+SDL_Color COLOR_GRAY;
+SDL_Color COLOR_BLACK;
+SDL_Color COLOR_LIGHT_TEXT;
+SDL_Color COLOR_DARK_TEXT;
+SDL_Color COLOR_BUTTON_TEXT;
+SDL_Color COLOR_GOLD;
 
 float currentbufferms = 20.0;
 
@@ -277,40 +288,107 @@ int should_rotate = 0;
 int currentcputemp = 0;
 int show_debug = 0;
 
+static SDL_Color GFX_sdlColor(ThemeColor c) {
+	SDL_Color out;
+	out.r = c.r;
+	out.g = c.g;
+	out.b = c.b;
+	#if defined(USE_SDL2)
+	out.a = 0xff;
+	#else
+	out.unused = 0;
+	#endif
+	return out;
+}
+
+// Repopulates the colour globals from the theme in effect. The old names
+// (RGB_WHITE, COLOR_BLACK...) were kept so the call sites in minui.c and
+// minarch.c did not have to change; what moved is the theme role behind each.
+static void GFX_applyThemeColors(void) {
+	const Theme* t = THEME_get();
+
+	#define MAP(c) SDL_MapRGB(gfx.screen->format, (c).r, (c).g, (c).b)
+	RGB_WHITE       = MAP(t->text);
+	RGB_BLACK       = MAP(t->bg);
+	RGB_GRAY        = MAP(t->selected_muted);
+	RGB_LIGHT_GRAY  = MAP(t->selected_muted);
+	RGB_DARK_GRAY   = MAP(t->surface);
+	RGB_RED         = MAP(t->alert);
+	RGB_SURFACE     = MAP(t->surface);
+	RGB_SELECTED_BG = MAP(t->selected_bg);
+	RGB_ALERT       = MAP(t->alert);
+	#undef MAP
+
+	COLOR_WHITE       = GFX_sdlColor(t->text);
+	COLOR_GRAY        = GFX_sdlColor(t->selected_muted);
+	COLOR_BLACK       = GFX_sdlColor(t->selected_text);
+	COLOR_LIGHT_TEXT  = GFX_sdlColor(t->text);
+	COLOR_DARK_TEXT   = GFX_sdlColor(t->text_muted);
+	COLOR_BUTTON_TEXT = GFX_sdlColor(t->selected_muted);
+	COLOR_GOLD        = GFX_sdlColor(t->accent);
+
+	for (int i=0; i<ASSET_COUNT; i++) {
+		ThemeColor c = THEME_role(asset_roles[i]);
+		asset_rgbs[i] = SDL_MapRGB(gfx.screen->format, c.r, c.g, c.b);
+	}
+}
+
+// Reescreve o RGB de cada asset no sprite sheet preservando o alpha.
+// Every asset in the PNG is monochrome (only alpha varies), so swapping the RGB
+// recolore o desenho sem perder o antialiasing das bordas arredondadas.
+static void GFX_tintAssets(void) {
+	if (!gfx.assets) return;
+	if (gfx.assets->format->BytesPerPixel!=4) {
+		LOG_warn("GFX_tintAssets: assets are not 32bpp (%i), tint skipped\n", gfx.assets->format->BytesPerPixel);
+		return;
+	}
+
+	SDL_LockSurface(gfx.assets);
+
+	SDL_PixelFormat* fmt = gfx.assets->format;
+	uint32_t rgb_mask = fmt->Rmask | fmt->Gmask | fmt->Bmask;
+	uint32_t alpha_mask = fmt->Amask;
+
+	for (int i=0; i<ASSET_COUNT; i++) {
+		if (asset_roles[i]==ROLE_NONE) continue;
+
+		ThemeColor c = THEME_role(asset_roles[i]);
+		uint32_t tint = SDL_MapRGB(fmt, c.r, c.g, c.b) & rgb_mask;
+
+		SDL_Rect* rect = &asset_rects[i];
+		for (int y=rect->y; y<rect->y+rect->h; y++) {
+			if (y<0 || y>=gfx.assets->h) continue;
+			uint32_t* row = (uint32_t*)((uint8_t*)gfx.assets->pixels + y * gfx.assets->pitch);
+			for (int x=rect->x; x<rect->x+rect->w; x++) {
+				if (x<0 || x>=gfx.assets->w) continue;
+				row[x] = (row[x] & alpha_mask) | tint;
+			}
+		}
+	}
+
+	SDL_UnlockSurface(gfx.assets);
+}
+
+void GFX_clear(SDL_Surface* screen) {
+	PLAT_clearVideo(screen);
+	if (screen) SDL_FillRect(screen, NULL, RGB_BLACK); // RGB_BLACK = ROLE_BG
+}
+
 SDL_Surface* GFX_init(int mode) {
 	PLAT_initLid();
 	gfx.screen = PLAT_initVideo();
 	gfx.vsync = VSYNC_STRICT;
 	gfx.mode = mode;
-	
-	RGB_WHITE		= SDL_MapRGB(gfx.screen->format, TRIAD_WHITE);
-	RGB_RED			= SDL_MapRGB(gfx.screen->format, TRIAD_RED);
-	RGB_BLACK		= SDL_MapRGB(gfx.screen->format, TRIAD_BLACK);
-	RGB_LIGHT_GRAY	= SDL_MapRGB(gfx.screen->format, TRIAD_LIGHT_GRAY);
-	RGB_GRAY		= SDL_MapRGB(gfx.screen->format, TRIAD_GRAY);
-	RGB_DARK_GRAY	= SDL_MapRGB(gfx.screen->format, TRIAD_DARK_GRAY);
-	
-	asset_rgbs[ASSET_WHITE_PILL]	= RGB_WHITE;
-	asset_rgbs[ASSET_BLACK_PILL]	= RGB_BLACK;
-	asset_rgbs[ASSET_DARK_GRAY_PILL]= RGB_DARK_GRAY;
-	asset_rgbs[ASSET_OPTION]		= RGB_DARK_GRAY;
-	asset_rgbs[ASSET_BUTTON]		= RGB_WHITE;
-	asset_rgbs[ASSET_PAGE_BG]		= RGB_WHITE;
-	asset_rgbs[ASSET_STATE_BG]		= RGB_WHITE;
-	asset_rgbs[ASSET_PAGE]			= RGB_BLACK;
-	asset_rgbs[ASSET_BAR]			= RGB_WHITE;
-	asset_rgbs[ASSET_BAR_BG]		= RGB_BLACK;
-	asset_rgbs[ASSET_BAR_BG_MENU]	= RGB_DARK_GRAY;
-	asset_rgbs[ASSET_UNDERLINE]		= RGB_GRAY;
-	asset_rgbs[ASSET_DOT]			= RGB_LIGHT_GRAY;
-	asset_rgbs[ASSET_HOLE]			= RGB_BLACK;
-	asset_rgbs[ASSET_RED_DOT]		= RGB_RED;
-	asset_rgbs[ASSET_RED_PAGE] 		= RGB_RED;
-	
+
+	// PLAT_initVideo already called InitAssetRects, so asset_rects is scaled.
+	THEME_init(THEME_STATE_PATH, THEME_DARK_PATH, THEME_LIGHT_PATH);
+	GFX_applyThemeColors();
+
 	char asset_path[MAX_PATH];
 	sprintf(asset_path, RES_PATH "/assets@%ix.png", FIXED_SCALE);
 	gfx.assets = IMG_Load(asset_path);
-	
+	GFX_tintAssets();
+
 	TTF_Init();
 	font.large 	= TTF_OpenFont(FONT_PATH, SCALE1(FONT_LARGE));
 	font.largeoutline = TTF_OpenFont(FONT_PATH, SCALE1(FONT_LARGE));
@@ -1766,15 +1844,44 @@ int VIB_getStrength(void) {
 
 ///////////////////////////////
 
+static void PWR_drawOverlay(void) {
+	if (!pwr.overlay) return;
+
+	SDL_FillRect(pwr.overlay, NULL, 0); // transparente
+	SDLX_SetAlpha(gfx.assets, 0,0);
+	GFX_blitAsset(ASSET_BLACK_PILL, NULL, pwr.overlay, NULL);
+	SDLX_SetAlpha(gfx.assets, SDL_SRCALPHA,0);
+	GFX_blitBattery(pwr.overlay, NULL);
+}
+
 static void PWR_initOverlay(void) {
 	// setup surface
 	pwr.overlay = PLAT_initOverlay();
 
 	// draw battery
-	SDLX_SetAlpha(gfx.assets, 0,0);
-	GFX_blitAsset(ASSET_BLACK_PILL, NULL, pwr.overlay, NULL);
-	SDLX_SetAlpha(gfx.assets, SDL_SRCALPHA,0);
-	GFX_blitBattery(pwr.overlay, NULL);
+	PWR_drawOverlay();
+}
+
+// Switches theme at runtime: reloads the sprite sheet from disk, reapplies the
+// tint, repopulates the colours and redraws the battery overlay (the only
+// persistent coloured surface owned by this file).
+void GFX_setTheme(int which) {
+	THEME_select(which);
+
+	char asset_path[MAX_PATH];
+	sprintf(asset_path, RES_PATH "/assets@%ix.png", FIXED_SCALE);
+	SDL_Surface* assets = IMG_Load(asset_path);
+	if (!assets) {
+		LOG_warn("GFX_setTheme: failed to reload %s, keeping the current theme\n", asset_path);
+		return;
+	}
+
+	SDL_FreeSurface(gfx.assets);
+	gfx.assets = assets;
+
+	GFX_applyThemeColors();
+	GFX_tintAssets();
+	PWR_drawOverlay();
 }
 
 static void PWR_updateBatteryStatus(void) {
