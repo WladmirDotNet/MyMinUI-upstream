@@ -22,7 +22,8 @@ static void test_defaults(void) {
 	unlink("/tmp/lang_test_state");
 	LANG_init("/tmp/lang_test_state", "/tmp/lang_test_no_dir");
 	check(LANG_current()==LANG_EN, "missing state defaults to en");
-	check(LANG_get("Continue")==LANG_get("Continue"), "en returns input");
+	const char* en_lit = "Continue";
+	check(LANG_get(en_lit)==en_lit, "en returns the input pointer itself");
 	check(strcmp(LANG_get("Continue"),"Continue")==0, "en returns the literal");
 	check(strcmp(LANG_nativeName(LANG_EN),"English")==0, "en native name");
 	check(strcmp(LANG_nativeName(LANG_PT),"Português")==0, "pt native name");
@@ -107,19 +108,24 @@ static void test_stress(void) {
 	write_file("/tmp/lang_test_state", "pt\n");
 	LANG_init("/tmp/lang_test_state", "/tmp/lang_test_no_dir");
 	char line[128], key[64], val[64];
-	for (int i=0; i<300; i++) {
+	for (int i=0; i<800; i++) {
 		sprintf(key, "String number %i", i);
 		sprintf(val, "Texto número %i", i);
 		sprintf(line, "%s=%s", key, val);
 		LANG_applyLine(line);
 	}
-	int ok = 1;
-	for (int i=0; i<300; i++) {
+	int ok = 1, fallback_ok = 1;
+	for (int i=0; i<768; i++) { // LANG_HASH_SIZE*3/4 survive; beyond the cap, fallback
 		sprintf(key, "String number %i", i);
 		sprintf(val, "Texto número %i", i);
 		if (strcmp(LANG_get(key), val)!=0) ok = 0;
 	}
-	check(ok, "300 entries survive in the hash");
+	for (int i=768; i<800; i++) {
+		sprintf(key, "String number %i", i);
+		if (strcmp(LANG_get(key), key)!=0) fallback_ok = 0;
+	}
+	check(ok, "768 entries (75%% of the hash) survive");
+	check(fallback_ok, "beyond the cap, entries fall back to english");
 	check(strcmp(LANG_get("never inserted"),"never inserted")==0, "miss returns input");
 }
 
