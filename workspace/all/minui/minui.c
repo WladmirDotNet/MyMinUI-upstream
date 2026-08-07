@@ -1630,7 +1630,7 @@ int drawStatePreview(SDL_Surface* _screen, char* bmpPath, int stateIndex){
         //printf("IMG_Load: %s\n", IMG_GetError());
         SDL_Rect preview = {ox,oy,hw,hh};
 		SDL_FillRect(_screen, &preview, RGB_BLACK); // ROLE_BG
-        GFX_blitMessage(font.large, "Empty Slot", _screen, &preview);
+        GFX_blitMessage(font.large, _("Empty Slot"), _screen, &preview);
     } else {
 		preview = zoomSurface(unscaled_preview, (1.0 * hw / unscaled_preview->w) , (1.0 * hh / unscaled_preview->h), 0);
 	//	printf("SaveState BMP %s has size is %dx%d\n", bmpPath, unscaled_preview->w, unscaled_preview->h);
@@ -1767,6 +1767,7 @@ int main (int argc, char *argv[]) {
 	PAD_reset();
 	int dirty = 1;
 	int mode_changed = 0;
+	int info_selected = 0; // INFO screen cursor: 0=Mode, 1=Theme, 2=Language
 	int show_version = 0;
 	int show_setting = 0; // 1=brightness,2=volume
 	int was_online = PLAT_isOnline();
@@ -1794,33 +1795,42 @@ int main (int argc, char *argv[]) {
 				if (mode_changed) { quit = 1;}
 			}
 			if (PAD_justPressed(BTN_UP) || PAD_justPressed(BTN_DOWN)){
-				
-				if (fancy_mode) {
-					// go to standard mode
-					remove(FANCY_MODE_PATH);
-					fancy_mode=0;
-					simple_mode=0;
-					sprintf(modeStr, STANDARD_MODE);
-				} else if (simple_mode) {
-					// go to fancy_mode
-					remove(SIMPLE_MODE_PATH);
-					touch(FANCY_MODE_PATH);
-					simple_mode = 0;
-					fancy_mode = 1;
-					sprintf(modeStr, FANCY_MODE);
-				} else {
-					//go to simple mode
-					touch(SIMPLE_MODE_PATH);
-					simple_mode = 1;
-					fancy_mode = 0;
-					sprintf(modeStr, SIMPLE_MODE);
-				}
-				mode_changed = 1;
+				// move the cursor between the 3 actionable rows (Mode, Theme, Language)
+				info_selected += PAD_justPressed(BTN_DOWN) ? 1 : -1;
+				if (info_selected<0) info_selected = 2;
+				if (info_selected>2) info_selected = 0;
 				dirty = 1;
 			}
 			if (PAD_justPressed(BTN_LEFT) || PAD_justPressed(BTN_RIGHT)) {
-				// applied immediately, without leaving the launcher
-				GFX_setTheme(THEME_current()==THEME_DARK ? THEME_LIGHT : THEME_DARK);
+				if (info_selected==0) {
+					// Mode (requires restart, applied on close)
+					if (fancy_mode) {
+						remove(FANCY_MODE_PATH);
+						fancy_mode=0;
+						simple_mode=0;
+						sprintf(modeStr, STANDARD_MODE);
+					} else if (simple_mode) {
+						remove(SIMPLE_MODE_PATH);
+						touch(FANCY_MODE_PATH);
+						simple_mode = 0;
+						fancy_mode = 1;
+						sprintf(modeStr, FANCY_MODE);
+					} else {
+						touch(SIMPLE_MODE_PATH);
+						simple_mode = 1;
+						fancy_mode = 0;
+						sprintf(modeStr, SIMPLE_MODE);
+					}
+					mode_changed = 1;
+				}
+				else if (info_selected==1) {
+					// applied immediately, without leaving the launcher
+					GFX_setTheme(THEME_current()==THEME_DARK ? THEME_LIGHT : THEME_DARK);
+				}
+				else {
+					// applied immediately, persisted for all apps
+					LANG_select((LANG_current()+1)%LANG_COUNT);
+				}
 				dirty = 1;
 			}
 		}
@@ -2092,7 +2102,7 @@ int main (int argc, char *argv[]) {
 					tmp[0] = '\0';
 					
 					// TODO: not sure if I want bare PLAT_* calls here
-					char* extra_key = "Model";
+					char* extra_key = _("Model");
 					char* extra_val = PLAT_getModel(); 
 					
 					SDL_Surface* release_txt = TTF_RenderUTF8_Blended(font.large, "Release", COLOR_DARK_TEXT);
@@ -2117,7 +2127,7 @@ int main (int argc, char *argv[]) {
 					#define VERSION_LINE_HEIGHT 24
 					int x = l_width + SCALE1(8);
 					int w = x + r_width;
-					int h = SCALE1(VERSION_LINE_HEIGHT*(5+is_online));
+					int h = SCALE1(VERSION_LINE_HEIGHT*(6+is_online));
 					version = SDL_CreateRGBSurface(0,w,h,16,0,0,0,0);
 					// it starts out black and gets blitted whole over the screen: without this
 					// it shows up as a black block in the light theme
@@ -2137,27 +2147,34 @@ int main (int argc, char *argv[]) {
 					SDL_FreeSurface(hash_txt);
 					SDL_FreeSurface(key_txt);
 					SDL_FreeSurface(val_txt);
-					SDL_Surface* fixedmode_txt = TTF_RenderUTF8_Blended(font.large, "Mode", COLOR_DARK_TEXT);
-					SDL_Surface* mode_txt = TTF_RenderUTF8_Blended(font.large, modeStr, COLOR_WHITE);
+					SDL_Surface* fixedmode_txt = TTF_RenderUTF8_Blended(font.large, _("Mode"), COLOR_DARK_TEXT);
+					SDL_Surface* mode_txt = TTF_RenderUTF8_Blended(font.large, _(modeStr), info_selected==0 ? COLOR_GOLD : COLOR_WHITE);
 					SDL_BlitSurface(fixedmode_txt, NULL, version, &(SDL_Rect){0,SCALE1(VERSION_LINE_HEIGHT*3)});
 					SDL_BlitSurface(mode_txt, NULL, version, &(SDL_Rect){x,SCALE1(VERSION_LINE_HEIGHT*3)});
 					SDL_FreeSurface(fixedmode_txt);
 					SDL_FreeSurface(mode_txt);
 
-					SDL_Surface* theme_key_txt = TTF_RenderUTF8_Blended(font.large, "Theme", COLOR_DARK_TEXT);
-					SDL_Surface* theme_val_txt = TTF_RenderUTF8_Blended(font.large, THEME_current()==THEME_LIGHT ? "Light" : "Dark", COLOR_WHITE);
+					SDL_Surface* theme_key_txt = TTF_RenderUTF8_Blended(font.large, _("Theme"), COLOR_DARK_TEXT);
+					SDL_Surface* theme_val_txt = TTF_RenderUTF8_Blended(font.large, THEME_current()==THEME_LIGHT ? _("Light") : _("Dark"), info_selected==1 ? COLOR_GOLD : COLOR_WHITE);
 					SDL_BlitSurface(theme_key_txt, NULL, version, &(SDL_Rect){0,SCALE1(VERSION_LINE_HEIGHT*4)});
 					SDL_BlitSurface(theme_val_txt, NULL, version, &(SDL_Rect){x,SCALE1(VERSION_LINE_HEIGHT*4)});
 					SDL_FreeSurface(theme_key_txt);
 					SDL_FreeSurface(theme_val_txt);
 
+					SDL_Surface* lang_key_txt = TTF_RenderUTF8_Blended(font.large, _("Language"), COLOR_DARK_TEXT);
+					SDL_Surface* lang_val_txt = TTF_RenderUTF8_Blended(font.large, (char*)LANG_nativeName(LANG_current()), info_selected==2 ? COLOR_GOLD : COLOR_WHITE);
+					SDL_BlitSurface(lang_key_txt, NULL, version, &(SDL_Rect){0,SCALE1(VERSION_LINE_HEIGHT*5)});
+					SDL_BlitSurface(lang_val_txt, NULL, version, &(SDL_Rect){x,SCALE1(VERSION_LINE_HEIGHT*5)});
+					SDL_FreeSurface(lang_key_txt);
+					SDL_FreeSurface(lang_val_txt);
+
 					if (is_online!=0) {
 						//is connected, shows the IP Address
-						SDL_Surface* ip_txt = TTF_RenderUTF8_Blended(font.large, "IP Addr", COLOR_DARK_TEXT);
+						SDL_Surface* ip_txt = TTF_RenderUTF8_Blended(font.large, _("IP Addr"), COLOR_DARK_TEXT);
 						char * ip_addr = PLAT_getIPAddress();
 						SDL_Surface* ip_addr_txt = TTF_RenderUTF8_Blended(font.large, ip_addr, COLOR_WHITE);
-						SDL_BlitSurface(ip_txt, NULL, version, &(SDL_Rect){0,SCALE1(VERSION_LINE_HEIGHT*5)});
-						SDL_BlitSurface(ip_addr_txt, NULL, version, &(SDL_Rect){x,SCALE1(VERSION_LINE_HEIGHT*5)});
+						SDL_BlitSurface(ip_txt, NULL, version, &(SDL_Rect){0,SCALE1(VERSION_LINE_HEIGHT*6)});
+						SDL_BlitSurface(ip_addr_txt, NULL, version, &(SDL_Rect){x,SCALE1(VERSION_LINE_HEIGHT*6)});
 						SDL_FreeSurface(ip_txt);
 						SDL_FreeSurface(ip_addr_txt);	
 						if (ip_addr) free(ip_addr);					
@@ -2169,7 +2186,7 @@ int main (int argc, char *argv[]) {
 				if (show_setting && !GetHDMI()) GFX_blitHardwareHints(screen, show_setting, fancy_mode);
 				else GFX_blitButtonGroup((char*[]){ BTN_SLEEP==BTN_POWER?"PWR":"MENU",pwractionstr,  NULL }, 0, screen, 0, fancy_mode);
 				
-				GFX_blitButtonGroup((char*[]){ "UP/DOWN","MODE", "LEFT/RIGHT","THEME", "B","BACK",  NULL }, 0, screen, 1, fancy_mode);
+				GFX_blitButtonGroup((char*[]){ "UP/DOWN","MOVE", "LEFT/RIGHT","CHANGE", "B","BACK",  NULL }, 0, screen, 1, fancy_mode);
 			}
 			else {
 				// list
@@ -2305,6 +2322,7 @@ int main (int argc, char *argv[]) {
 
 						
 						trimSortingMeta(&entry_name);
+						entry_name = _(entry_name); // faux-dir display names; ROM names pass through
 					
 						char display_name[256];
 						int text_width = GFX_truncateText(_font, entry_unique ? entry_unique : entry_name, display_name, available_width, SCALE1(BUTTON_PADDING*2));
@@ -2380,9 +2398,9 @@ int main (int argc, char *argv[]) {
 									getDisplayParentFolderName(entry->path, tmpName);
 									//getEmuName(entry->path, tmpName);
 								} else if (entry->type == ENTRY_PAK){
-									sprintf(tmpName, "Tools");
+									sprintf(tmpName, _("Tools"));
 								} else {
-									sprintf(tmpName, "Main Menu");
+									sprintf(tmpName, _("Main Menu"));
 								}
 								SDL_Surface* title_txt = TTF_RenderUTF8_Blended(font.small, tmpName, COLOR_WHITE);
 								SDL_BlitSurface(title_txt, NULL, screen, &(SDL_Rect){15, 0});
@@ -2391,7 +2409,7 @@ int main (int argc, char *argv[]) {
 				}
 				else {
 					// TODO: for some reason screen's dimensions end up being 0x0 in GFX_blitMessage...
-					GFX_blitMessage(font.large, "Empty folder", screen, &(SDL_Rect){0,0,screen->w,screen->h}); //, NULL);
+					GFX_blitMessage(font.large, _("Empty folder"), screen, &(SDL_Rect){0,0,screen->w,screen->h}); //, NULL);
 				}
 			
 				// buttons
