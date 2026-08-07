@@ -56,7 +56,7 @@ inline FileInfo FileInfo::Get(const std::string &path)
     FileInfo result;
     if (::lstat(path.c_str(), &result.st_) == -1)
     {
-        ErrorDialog("lstat failed", std::strerror(errno));
+        ErrorDialog(TR("lstat failed"), std::strerror(errno));
         return result;
     }
     result.symlink_ = S_ISLNK(result.st_.st_mode);

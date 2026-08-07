@@ -86,6 +86,8 @@ int main(int argc, char *argv[])
     if (!config_path.empty()) cfg.Load(config_path);
     if (!res_dir.empty()) cfg.res_dir = res_dir;
 
+    LANG_init("/mnt/SDCARD/.userdata/shared/language", "/mnt/SDCARD/.system/res");
+
     CResourceManager::SetResDir(cfg.res_dir.c_str());
 
     // Avoid crash due to the absence of mouse
@@ -143,7 +145,7 @@ int main(int argc, char *argv[])
     CCommander l_commander(l_path, r_path);
 
     if (!exec_error.empty())
-        ErrorDialog("Exec error", exec_error);
+        ErrorDialog(TR("Exec error"), exec_error);
 
     // Main loop
     std::cout << "Main loop" << std::endl;fflush(stdout);

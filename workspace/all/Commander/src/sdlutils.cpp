@@ -239,7 +239,7 @@ void hastalavista(void)
 void pleaseWait(void)
 {
     SDLSurfaceUniquePtr text_surface { renderText(
-        CResourceManager::instance().getFonts(), "Please wait...",
+        CResourceManager::instance().getFonts(), TR("Please wait..."),
         Globals::g_colorTextNormal, { COLOR_BG_2 }) };
     const int border_x = static_cast<int>(DIALOG_BORDER * screen.ppu_x);
     const int border_y = static_cast<int>(DIALOG_BORDER * screen.ppu_y);

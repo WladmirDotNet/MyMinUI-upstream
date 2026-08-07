@@ -26,8 +26,8 @@ inline ErrorDialogResult ErrorDialog(
     };
     if (!is_last)
     {
-        add_option("Continue", ErrorDialogResult::CONTINUE);
-        add_option("Abort", ErrorDialogResult::ABORT);
+        add_option(TR("Continue"), ErrorDialogResult::CONTINUE);
+        add_option(TR("Abort"), ErrorDialogResult::ABORT);
     }
     else
     {

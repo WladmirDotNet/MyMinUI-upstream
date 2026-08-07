@@ -1,6 +1,9 @@
 #ifndef _DEF_H_
 #define _DEF_H_
 
+#include "lang.h"
+#define TR(s) LANG_get(s)
+
 //~ #define INHIBIT(X) X
 #define INHIBIT(X) /* X */
 
