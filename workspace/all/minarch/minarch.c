@@ -4005,7 +4005,7 @@ static int Menu_messageWithFont(char* message, char** pairs, TTF_Font* f) {
 
 
 		GFX_clear(screen);
-		GFX_blitMessage(f, message, screen, &(SDL_Rect){SCALE1(PADDING),SCALE1(PADDING),screen->w-SCALE1(2*PADDING),screen->h-SCALE1(PILL_SIZE+PADDING)});
+		GFX_blitMessage(f, _(message), screen, &(SDL_Rect){SCALE1(PADDING),SCALE1(PADDING),screen->w-SCALE1(2*PADDING),screen->h-SCALE1(PILL_SIZE+PADDING)});
 		GFX_blitButtonGroup(pairs, 0, screen, 1, fancy_mode);
 		GFX_flip(screen);
 		dirty = 0;
@@ -4030,7 +4030,7 @@ static int Menu_message(char* message, char** pairs) {
 		
 		if (dirty) {
 			GFX_clear(screen);
-			GFX_blitMessage(font.medium, message, screen, &(SDL_Rect){0,SCALE1((PADDING - (PADDING*fancy_mode))),screen->w,screen->h-SCALE1(PILL_SIZE+(PADDING - (PADDING*fancy_mode)))});
+			GFX_blitMessage(font.medium, _(message), screen, &(SDL_Rect){0,SCALE1((PADDING - (PADDING*fancy_mode))),screen->w,screen->h-SCALE1(PILL_SIZE+(PADDING - (PADDING*fancy_mode)))});
 			GFX_blitButtonGroup(pairs, 0, screen, 1, fancy_mode);
 			GFX_flip(screen);
 			GFX_pan();
@@ -4845,7 +4845,7 @@ static int Menu_options(MenuList* list) {
 					for (int i=0; i<count; i++) {
 						MenuItem* item = &items[i];
 						int w = 0;
-						TTF_SizeUTF8(font.small, item->name, &w, NULL);
+						TTF_SizeUTF8(font.small, _(item->name), &w, NULL);
 						w += SCALE1(OPTION_PADDING*2);
 						if (w>mw) mw = w;
 					}
@@ -4864,7 +4864,7 @@ static int Menu_options(MenuList* list) {
 					if (j==selected_row) {
 						// move out of conditional if centering
 						int w = 0;
-						TTF_SizeUTF8(font.small, item->name, &w, NULL);
+						TTF_SizeUTF8(font.small, _(item->name), &w, NULL);
 						w += SCALE1(OPTION_PADDING*2);
 						
 						GFX_blitPill(ASSET_BUTTON, screen, &(SDL_Rect){
@@ -4877,7 +4877,7 @@ static int Menu_options(MenuList* list) {
 						
 						if (item->desc) desc = item->desc;
 					}
-					text = TTF_RenderUTF8_Blended(font.small, item->name, text_color);
+					text = TTF_RenderUTF8_Blended(font.small, _(item->name), text_color);
 					SDL_BlitSurface(text, NULL, screen, &(SDL_Rect){
 						ox+SCALE1(OPTION_PADDING),
 						oy+SCALE1((j*BUTTON_SIZE)+1)
@@ -4910,7 +4910,7 @@ static int Menu_options(MenuList* list) {
 					}
 					
 					if (item->value>=0) {
-						text = TTF_RenderUTF8_Blended(font.tiny, item->values[item->value], COLOR_WHITE); // always white
+						text = TTF_RenderUTF8_Blended(font.tiny, _(item->values[item->value]), COLOR_WHITE); // always white
 						SDL_BlitSurface(text, NULL, screen, &(SDL_Rect){
 							ox + mw - text->w - SCALE1(OPTION_PADDING),
 							oy+SCALE1((j*BUTTON_SIZE)+3)
@@ -4922,7 +4922,7 @@ static int Menu_options(MenuList* list) {
 					if (j==selected_row) {
 						// white pill
 						int w = 0;
-						TTF_SizeUTF8(font.small, item->name, &w, NULL);
+						TTF_SizeUTF8(font.small, _(item->name), &w, NULL);
 						w += SCALE1(OPTION_PADDING*2);
 						GFX_blitPill(ASSET_BUTTON, screen, &(SDL_Rect){
 							ox,
@@ -4934,7 +4934,7 @@ static int Menu_options(MenuList* list) {
 						
 						if (item->desc) desc = item->desc;
 					}
-					text = TTF_RenderUTF8_Blended(font.small, item->name, text_color);
+					text = TTF_RenderUTF8_Blended(font.small, _(item->name), text_color);
 					SDL_BlitSurface(text, NULL, screen, &(SDL_Rect){
 						ox+SCALE1(OPTION_PADDING),
 						oy+SCALE1((j*BUTTON_SIZE)+1)
@@ -4952,14 +4952,14 @@ static int Menu_options(MenuList* list) {
 						int w = 0;
 						int lw = 0;
 						int rw = 0;
-						TTF_SizeUTF8(font.small, item->name, &lw, NULL);
+						TTF_SizeUTF8(font.small, _(item->name), &lw, NULL);
 						
 						// every value list in an input table is the same
 						// so only calculate rw for the first item...
 						// (item->values can be NULL on items that only open a submenu)
 						if (item->values && (!mrw || type!=MENU_INPUT)) {
 							for (int j=0; item->values[j]; j++) {
-								TTF_SizeUTF8(font.tiny, item->values[j], &rw, NULL);
+								TTF_SizeUTF8(font.tiny, _(item->values[j]), &rw, NULL);
 								if (lw+rw>w) w = lw+rw;
 								if (rw>mrw) mrw = rw;
 							}
@@ -4993,7 +4993,7 @@ static int Menu_options(MenuList* list) {
 						
 						// white pill
 						int w = 0;
-						TTF_SizeUTF8(font.small, item->name, &w, NULL);
+						TTF_SizeUTF8(font.small, _(item->name), &w, NULL);
 						w += SCALE1(OPTION_PADDING*2);
 						GFX_blitPill(ASSET_BUTTON, screen, &(SDL_Rect){
 							ox,
@@ -5005,7 +5005,7 @@ static int Menu_options(MenuList* list) {
 						
 						if (item->desc) desc = item->desc;
 					}
-					text = TTF_RenderUTF8_Blended(font.small, item->name, text_color);
+					text = TTF_RenderUTF8_Blended(font.small, _(item->name), text_color);
 					SDL_BlitSurface(text, NULL, screen, &(SDL_Rect){
 						ox+SCALE1(OPTION_PADDING),
 						oy+SCALE1((j*BUTTON_SIZE)+1)
@@ -5016,7 +5016,7 @@ static int Menu_options(MenuList* list) {
 						// buh
 					}
 					else if (item->value>=0) {
-						text = TTF_RenderUTF8_Blended(font.tiny, item->values[item->value], COLOR_WHITE); // always white
+						text = TTF_RenderUTF8_Blended(font.tiny, _(item->values[item->value]), COLOR_WHITE); // always white
 						SDL_BlitSurface(text, NULL, screen, &(SDL_Rect){
 							ox + mw - text->w - SCALE1(OPTION_PADDING),
 							oy+SCALE1((j*BUTTON_SIZE)+3)
@@ -5039,8 +5039,8 @@ static int Menu_options(MenuList* list) {
 			
 			if (desc) {
 				int w,h;
-				GFX_sizeText(font.tiny, desc, SCALE1(12), &w,&h);
-				GFX_blitText(font.tiny, desc, SCALE1(12), COLOR_WHITE, screen, &(SDL_Rect){
+				GFX_sizeText(font.tiny, _(desc), SCALE1(12), &w,&h);
+				GFX_blitText(font.tiny, _(desc), SCALE1(12), COLOR_WHITE, screen, &(SDL_Rect){
 					(screen->w - w) / 2,
 					screen->h - SCALE1((PADDING - (PADDING*fancy_mode))) - h,
 					w,h
@@ -5265,7 +5265,7 @@ static void Menu_loop(void) {
 			menu.disc = disk_control_ext.get_image_index();
 		}		
 		rom_disc = menu.disc;
-		sprintf(disc_name, "Disc %i", menu.disc+1);
+		sprintf(disc_name, _("Disc %i"), menu.disc+1);
 	}
 		
 	int selected = 0; // resets every launch
@@ -5300,7 +5300,7 @@ static void Menu_loop(void) {
 				menu.disc -= 1;
 				if (menu.disc<0) menu.disc += menu.total_discs;
 				dirty = 1;
-				sprintf(disc_name, "Disc %i", menu.disc+1);
+				sprintf(disc_name, _("Disc %i"), menu.disc+1);
 			}
 			else if (selected==ITEM_SAVE || selected==ITEM_LOAD) {
 				menu.slot -= 1;
@@ -5313,7 +5313,7 @@ static void Menu_loop(void) {
 				menu.disc += 1;
 				if (menu.disc==menu.total_discs) menu.disc -= menu.total_discs;
 				dirty = 1;
-				sprintf(disc_name, "Disc %i", menu.disc+1);
+				sprintf(disc_name, _("Disc %i"), menu.disc+1);
 			}
 			else if (selected==ITEM_SAVE || selected==ITEM_LOAD) {
 				menu.slot += 1;
@@ -5446,7 +5446,7 @@ static void Menu_loop(void) {
 			// list
 			oy = (((DEVICE_HEIGHT / FIXED_SCALE) - ((PADDING - (PADDING*fancy_mode))* 2)) - (MENU_ITEM_COUNT * PILL_SIZE)) / 2;
 			for (int i=0; i<MENU_ITEM_COUNT; i++) {
-				char* item = menu.items[i];
+				char* item = _(menu.items[i]);
 				SDL_Color text_color = COLOR_WHITE;
 				
 				if (i==selected) {
@@ -5520,7 +5520,7 @@ static void Menu_loop(void) {
 					if (!bmp) {
 						SDL_Rect preview_rect = {ox,oy,hw,hh};
 						SDL_FillRect(screen, &preview_rect, RGB_BLACK); // ROLE_BG
-						GFX_blitMessage(font.large, "No Preview", screen, &preview_rect);
+						GFX_blitMessage(font.large, _("No Preview"), screen, &preview_rect);
 					} else {
 						SDL_Surface* preview = zoomSurface(bmp, (1.0 * hw / bmp->w) , (1.0 * hh / bmp->h), 0);					
 						SDL_BlitSurface(preview, NULL, screen, &(SDL_Rect){ox,oy}); 
@@ -5532,8 +5532,8 @@ static void Menu_loop(void) {
 				else {
 					SDL_Rect preview_rect = {ox,oy,hw,hh};
 					SDL_FillRect(screen, &preview_rect, RGB_BLACK); // ROLE_BG
-					if (menu.save_exists) GFX_blitMessage(font.large, "No Preview", screen, &preview_rect);
-					else GFX_blitMessage(font.large, "Empty Slot", screen, &preview_rect);
+					if (menu.save_exists) GFX_blitMessage(font.large, _("No Preview"), screen, &preview_rect);
+					else GFX_blitMessage(font.large, _("Empty Slot"), screen, &preview_rect);
 				}
 				
 				// pagination
