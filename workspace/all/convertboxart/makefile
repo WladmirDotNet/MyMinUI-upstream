@@ -21,7 +21,7 @@ SDL?=SDL
 
 TARGET = convertboxart
 INCDIR = -I. -I../common/ -I../../$(PLATFORM)/platform/ $(MY_INCDIR)
-SOURCE =   $(TARGET).c ../common/utils.c ../common/api.c ../common/theme.c ../common/$(SDL)_rotozoom.c ../../$(PLATFORM)/platform/platform.c
+SOURCE =   $(TARGET).c ../common/utils.c ../common/api.c ../common/theme.c ../common/lang.c ../common/$(SDL)_rotozoom.c ../../$(PLATFORM)/platform/platform.c
 INCDIR += -I../minarch/libretro-common/include/ 
 
 CC = $(CROSS_COMPILE)gcc

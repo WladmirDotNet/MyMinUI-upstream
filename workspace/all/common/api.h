@@ -3,6 +3,7 @@
 #include "sdl.h"
 #include "platform.h"
 #include "theme.h"
+#include "lang.h"
 
 ///////////////////////////////
 

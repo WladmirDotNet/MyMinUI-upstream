@@ -382,6 +382,7 @@ SDL_Surface* GFX_init(int mode) {
 
 	// PLAT_initVideo already called InitAssetRects, so asset_rects is scaled.
 	THEME_init(THEME_STATE_PATH, THEME_DARK_PATH, THEME_LIGHT_PATH);
+	LANG_init(LANG_STATE_PATH, LANG_DIR);
 	GFX_applyThemeColors();
 
 	char asset_path[MAX_PATH];
@@ -684,6 +685,7 @@ void GFX_blitBattery(SDL_Surface* dst, SDL_Rect* dst_rect) {
 	}
 }
 int GFX_getButtonWidth(char* hint, char* button) {
+	hint = _(hint);
 	int button_width = 0;
 	int width;
 	
@@ -704,6 +706,7 @@ int GFX_getButtonWidth(char* hint, char* button) {
 	return button_width;
 }
 void GFX_blitButton(char* hint, char*button, SDL_Surface* dst, SDL_Rect* dst_rect) {
+	hint = _(hint);
 	SDL_Surface* text;
 	int ox = 0;
 	
@@ -2057,9 +2060,9 @@ void PWR_powerOff(void) {
 		
 		char* msg;
 		if (HAS_POWER_BUTTON || HAS_POWEROFF_BUTTON) {
-			msg = exists(AUTO_RESUME_PATH) ? "Quicksave created,\npowering off" : "Powering off";
+			msg = exists(AUTO_RESUME_PATH) ? _("Quicksave created,\npowering off") : _("Powering off");
 		} else {
-			msg = exists(AUTO_RESUME_PATH) ? "Quicksave created,\npower off now" : "Power off now";
+			msg = exists(AUTO_RESUME_PATH) ? _("Quicksave created,\npower off now") : _("Power off now");
 		}
 		
 		// LOG_info("PWR_powerOff %s (%ix%i)\n", gfx.screen, gfx.screen->w, gfx.screen->h);

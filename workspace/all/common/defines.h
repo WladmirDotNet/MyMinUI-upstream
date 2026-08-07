@@ -52,6 +52,9 @@
 #define THEME_DARK_PATH SHARED_USERDATA_PATH "/theme-dark.txt"
 #define THEME_LIGHT_PATH SHARED_USERDATA_PATH "/theme-light.txt"
 
+#define LANG_STATE_PATH SHARED_USERDATA_PATH "/language"
+#define LANG_DIR RES_PATH
+
 #define LAST_PATH "/tmp/last.txt" // transient
 #define CHANGE_DISC_PATH "/tmp/change_disc.txt"
 #define RESUME_SLOT_PATH "/tmp/resume_slot.txt"
