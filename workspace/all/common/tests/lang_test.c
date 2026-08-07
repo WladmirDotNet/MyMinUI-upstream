@@ -74,12 +74,13 @@ static void test_apply(void) {
 	check(LANG_applyLine("Continue=Continuar2")==1, "redefine applies");
 	check(strcmp(LANG_get("Continue"),"Continuar2")==0, "latest value wins");
 
-	// switching back to en ignores the table
+	// switching to en short-circuits the lookup even with a live table
 	LANG_select(LANG_EN);
+	LANG_applyLine("Continue=Continuar3"); // insert AFTER the switch: table is live
 	check(strcmp(LANG_get("Continue"),"Continue")==0, "en ignores table");
-	// and back to pt (state persisted by select; table reloads from file: empty)
+	// and back to pt (state persisted by select; table reloads from file: missing)
 	LANG_select(LANG_PT);
-	check(strcmp(LANG_get("Continue"),"Continue")==0, "reload from empty file resets table");
+	check(strcmp(LANG_get("Continue"),"Continue")==0, "reload from missing file resets table");
 }
 
 static void test_apply_file(void) {
