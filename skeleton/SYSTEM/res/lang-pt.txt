@@ -1,0 +1,228 @@
+# MyMinUI pt-BR — revisão: rascunho (Claude), aguardando revisão do Wlad
+# Formato: English=Traduzido · \n escapado · chave deve bater byte a byte com o literal do código
+
+# launcher — tela INFO
+Model=Modelo
+Mode=Modo
+Theme=Tema
+Light=Claro
+Dark=Escuro
+Language=Idioma
+IP Addr=Endereço IP
+Standard=Padrão
+Simple (no Setting)=Simples (sem config)
+Fancy (Boxart + State)=Completo (Boxart + State)
+
+# launcher — lista e mensagens
+Tools=Ferramentas
+Main Menu=Menu Principal
+Empty folder=Pasta vazia
+Empty Slot=Slot vazio
+Recently Played=Jogados Recentemente
+Collections=Coleções
+Favorites=Favoritos
+HiddenRoms=ROMs Ocultas
+
+# hints de botão (rodapés/overlays)
+RSM=RETOMAR
+HIDE=OCULTAR
+RUN=RODAR
+RUN2=RODAR+
+OPEN=ABRIR
+BACK=VOLTAR
+SLP=DORMIR
+OFF=DESL.
+MOVE=MOVER
+CHANGE=MUDAR
+BRIGHTNESS=BRILHO
+CANCEL=CANCELAR
+SET=SALVAR
+CLEAR=LIMPAR
+
+# energia
+Powering off=Desligando
+Power off now=Desligue agora
+Quicksave created,\npowering off=Save rápido criado,\ndesligando
+Quicksave created,\npower off now=Save rápido criado,\ndesligue agora
+
+# minarch — menu in-game
+Continue=Continuar
+Save=Salvar
+Load=Carregar
+Options=Opções
+Quit=Sair
+Reset=Reiniciar
+Disc %i=Disco %i
+No Preview=Sem preview
+
+# minarch — menu Options (raiz)
+Emulator=Emulador
+Cheats=Trapaças
+Controls=Controles
+Shortcuts=Atalhos
+Save Changes=Salvar Mudanças
+
+# minarch — Save Changes
+Using defaults.=Usando padrões.
+Using console config.=Usando config do console.
+Using game config.=Usando config do jogo.
+Save for console=Salvar para o console
+Save for game=Salvar para o jogo
+Restore defaults=Restaurar padrões
+Saved for console.=Salvo para o console.
+Saved for game.=Salvo para o jogo.
+Restored console defaults.=Padrões do console restaurados.
+Restored defaults.=Padrões restaurados.
+
+# minarch — Frontend (nomes)
+Screen Scaling=Escala da Tela
+Screen Effect=Efeito da Tela
+Screen Scaler=Método de Escala
+Prevent Tearing=Evitar Tearing
+CPU Speed=Velocidade da CPU
+Thread Core=Core em Thread
+Max FF Speed=Veloc. Máx. do FF
+Play as Player=Jogar como Jogador
+
+# minarch — Frontend (descrições)
+Native uses integer scaling.\nAspect uses core reported aspect ratio.\nExtended is like aspect but the it extends the image to fit 3/4 of screen.\nFullscreen has non-squarepixels.\nForce 4:3 and 3:2 guess what?=Native usa escala inteira.\nAspect usa a proporção reportada pelo core.\nExtended é como Aspect, mas estica a imagem até 3/4 da tela.\nFullscreen tem pixels não quadrados.\nForce 4:3 e 3:2, adivinha?
+Grid simulates an LCD grid.\nLine simulates CRT scanlines.\nEffects usually look best at native scaling.=Grid simula uma grade de LCD.\nLine simula scanlines de CRT.\nOs efeitos ficam melhores em escala nativa.
+Sharp uses bilinear sharp sampling\nNear uses nearest neighbor sampling (forced when scaling=native).=Sharp usa amostragem bilinear nítida.\nNear usa vizinho mais próximo (forçada em scaling=native).
+Wait for vsync before drawing the next frame.\nLenient only waits when within frame budget.\nStrict always waits.=Espera o vsync antes de desenhar o próximo quadro.\nLenient só espera dentro do orçamento de quadro.\nStrict sempre espera.
+Over- or underclock the CPU to prioritize\npure performance or power savings.=Over- ou underclock da CPU para priorizar\ndesempenho puro ou economia de energia.
+Move emulation to a thread.\nPrevents audio crackle but may\ncause dropped frames.=Move a emulação para uma thread.\nEvita estalo no áudio, mas pode\nderrubar quadros.
+Show frames per second, cpu load,\nresolution, and scaler information.=Mostra FPS, carga da CPU,\nresolução e informações do scaler.
+Fast forward will not exceed the\nselected speed (but may be less\ndepending on game and emulator).=O avanço rápido não passa da\nvelocidade escolhida (mas pode ser menor,\nconforme o jogo e o emulador).
+Set the current player controller\ncan be changed during the game\ndepending on game and emulator.=Define o controle do jogador atual;\npode mudar durante o jogo,\nconforme o jogo e o emulador.
+
+# minarch — valores das opções
+On=Lig.
+Off=Desl.
+Native=Nativo
+Aspect=Proporção
+Extended=Estendido
+Fullscreen=Tela Cheia
+Force 4:3=Forçar 4:3
+Force 3:2=Forçar 3:2
+None=Nenhum
+Line=Linha
+Grid=Grade
+Near=Próximo
+Sharp=Nítido
+Lenient=Tolerante
+Strict=Estrito
+Slow=Lento
+Normal=Normal
+Fast=Rápido
+Powersave=Economia
+Performance=Desempenho
+Max=Máx.
+
+# minarch — Controls
+Press A to set and X to clear.\nSupports single button and MENU+button.=A define, X limpa.\nAceita botão único e MENU+botão.
+Repeat-fire settings per button.=Repetição de tiro por botão.
+MapABXYtoRightStick=Mapear ABXY p/ stick dir.
+Map ABXY buttons to right stick.=Mapeia os botões ABXY para o stick direito.
+MapLeftSticktoDPad=Mapear stick esq. p/ DPad
+Map left stick to DPad buttons.=Mapeia o stick esquerdo para o DPad.
+Controller=Controle
+Select the type of controller.=Seleciona o tipo de controle.
+Up=Cima
+Down=Baixo
+Left=Esquerda
+Right=Direita
+A Button=Botão A
+B Button=Botão B
+X Button=Botão X
+Y Button=Botão Y
+L1 Button=Botão L1
+R1 Button=Botão R1
+L2 Button=Botão L2
+R2 Button=Botão R2
+L3 Button=Botão L3
+R3 Button=Botão R3
+NONE=NENHUM
+
+# minarch — Shortcuts
+Save State=Salvar Estado
+Load State=Carregar Estado
+Reset Game=Reiniciar Jogo
+Save & Quit=Salvar e Sair
+Cycle Scaling=Alternar Escala
+Cycle Effect=Alternar Efeito
+Toggle FF=Alternar FF
+Hold FF=Segurar FF
+
+# minarch — Turbo
+Hold a button with Turbo On to fire repeatedly.=Segure um botão com Turbo ligado para tiro repetido.
+Turbo Speed=Velocidade do Turbo
+Repeat rate: Slow 5/s, Normal 10/s, Fast 15/s.=Taxa: Lento 5/s, Normal 10/s, Rápido 15/s.
+This core has no turbo-capable buttons.=Este core não tem botões com turbo.
+This core has no options.=Este core não tem opções.
+
+# minarch — Cheats
+No cheat file loaded.\n\n=Nenhum arquivo de trapaças carregado.\n\n
+
+# clock
+12 HOUR=12 HORAS
+24 HOUR=24 HORAS
+
+# clear_recent
+Are you sure you want to clear\nRecently Played?=Tem certeza que quer limpar os\nJogados Recentemente?
+
+# minput
+QUIT=SAIR
+
+# Commander
+Exec error=Erro de execução
+%i selected:=%i selecionados:
+Copy >=Copiar >
+< Copy=< Copiar
+Move >=Mover >
+< Move=< Mover
+Rename=Renomear
+Delete=Excluir
+Disk used=Disco usado
+Yes=Sim
+No=Não
+Yes to all=Sim para todos
+Cancel=Cancelar
+System:=Sistema:
+Select all=Selecionar tudo
+Select none=Desmarcar tudo
+New directory=Nova pasta
+Disk info=Info do disco
+View=Ver
+Execute=Executar
+Size:=Tamanho:
+File already exists:=Arquivo já existe:
+Overwrite %s?=Sobrescrever %s?
+Error copying %s=Erro ao copiar %s
+Error moving %s=Erro ao mover %s
+Error creating symlink %s=Erro ao criar symlink %s
+Error renaming %s to %s=Erro ao renomear %s para %s
+Error removing %s=Erro ao remover %s
+Error creating %s=Erro ao criar %s
+Error getting file size=Erro ao obter tamanho do arquivo
+Error getting disk info=Erro ao obter info do disco
+Disk information:=Informações do disco:
+Size: %s=Tamanho: %s
+Used: %s (%s)=Usado: %s (%s)
+Available: %s=Disponível: %s
+Disk used:=Disco usado:
+%i items selected=%i itens selecionados
+Disk used: %s=Disco usado: %s
+Abort=Interromper
+lstat failed=Falha ao ler arquivo
+Unable to open file=Não foi possível abrir o arquivo
+Line %i: %s=Linha %i: %s
+Saved automatically=Salvo automaticamente
+Edit line=Editar linha
+Duplicate line=Duplicar linha
+Insert line before=Inserir linha antes
+Insert line after=Inserir linha depois
+Remove line=Remover linha
+A-Input B-Cancel START-OK L/R↑ Y← X␣=A-Digitar B-Cancelar START-OK L/R↑ Y← X␣
+Please wait...=Aguarde...
+Error: File too large (>16 MiB)=Erro: arquivo grande demais (>16 MiB)
+Disk %s not found=Disco %s não encontrado
