@@ -1303,7 +1303,7 @@ static struct Config {
 			[FE_OPT_SCALER] = {
 				.key	= "minarch_screen_scaler",
 				.name	= "Screen Scaler",
-				.desc	= "Sharp uses bilinear sharp sampling\nNear uses nearest neighbor sampling (forced when scaling=native).",
+				.desc	= "Sharp uses bilinear sharp sampling\nNear uses nearest neighbor sampling (forced with native scaling).",
 				.default_value = SCALER_NEAREST,
 				.value = SCALER_NEAREST,
 				.count = 2,

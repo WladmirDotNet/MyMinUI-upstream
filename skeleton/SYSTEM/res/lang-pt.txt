@@ -38,6 +38,7 @@ BRIGHTNESS=BRILHO
 CANCEL=CANCELAR
 SET=SALVAR
 CLEAR=LIMPAR
+OKAY=OK
 
 # energia
 Powering off=Desligando
@@ -87,7 +88,7 @@ Play as Player=Jogar como Jogador
 # minarch — Frontend (descrições)
 Native uses integer scaling.\nAspect uses core reported aspect ratio.\nExtended is like aspect but the it extends the image to fit 3/4 of screen.\nFullscreen has non-squarepixels.\nForce 4:3 and 3:2 guess what?=Native usa escala inteira.\nAspect usa a proporção reportada pelo core.\nExtended é como Aspect, mas estica a imagem até 3/4 da tela.\nFullscreen tem pixels não quadrados.\nForce 4:3 e 3:2, adivinha?
 Grid simulates an LCD grid.\nLine simulates CRT scanlines.\nEffects usually look best at native scaling.=Grid simula uma grade de LCD.\nLine simula scanlines de CRT.\nOs efeitos ficam melhores em escala nativa.
-Sharp uses bilinear sharp sampling\nNear uses nearest neighbor sampling (forced when scaling=native).=Sharp usa amostragem bilinear nítida.\nNear usa vizinho mais próximo (forçada em scaling=native).
+Sharp uses bilinear sharp sampling\nNear uses nearest neighbor sampling (forced with native scaling).=Sharp usa amostragem bilinear nítida.\nNear usa vizinho mais próximo (forçada em scaling=native).
 Wait for vsync before drawing the next frame.\nLenient only waits when within frame budget.\nStrict always waits.=Espera o vsync antes de desenhar o próximo quadro.\nLenient só espera dentro do orçamento de quadro.\nStrict sempre espera.
 Over- or underclock the CPU to prioritize\npure performance or power savings.=Over- ou underclock da CPU para priorizar\ndesempenho puro ou economia de energia.
 Move emulation to a thread.\nPrevents audio crackle but may\ncause dropped frames.=Move a emulação para uma thread.\nEvita estalo no áudio, mas pode\nderrubar quadros.

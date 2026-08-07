@@ -86,7 +86,13 @@ int main(int argc, char *argv[])
     if (!config_path.empty()) cfg.Load(config_path);
     if (!res_dir.empty()) cfg.res_dir = res_dir;
 
-    LANG_init("/mnt/SDCARD/.userdata/shared/language", "/mnt/SDCARD/.system/res");
+    // Language state/res live under the platform SD root (m21: /mnt/SDCARD,
+    // r36s: /MyMinUI, rg35xx/h700: /mnt/sdcard); the launcher exports SDCARD_PATH.
+    const char* sd_env = std::getenv("SDCARD_PATH");
+    std::string sd_root = (sd_env && *sd_env) ? sd_env : "/mnt/SDCARD";
+    std::string lang_state = sd_root + "/.userdata/shared/language";
+    std::string lang_dir = sd_root + "/.system/res";
+    LANG_init(lang_state.c_str(), lang_dir.c_str());
 
     CResourceManager::SetResDir(cfg.res_dir.c_str());
 
